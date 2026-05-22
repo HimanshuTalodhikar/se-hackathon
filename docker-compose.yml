@@ -1,0 +1,12 @@
+services:
+  camera-ai-app:
+    build: .
+    container_name: camera-ai-app
+    restart: "no"
+    command: python -u app.py
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./detections:/app/detections
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

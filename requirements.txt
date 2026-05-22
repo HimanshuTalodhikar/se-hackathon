@@ -1,0 +1,7 @@
+opencv-python
+ultralytics
+requests
+fastapi
+uvicorn
+jinja2
+

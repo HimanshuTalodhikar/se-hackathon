@@ -1,0 +1,8 @@
+.env
+*.log
+__pycache__/
+.pytest_cache/
+*.pyc
+mediamtx
+mediamtx.yml.tmp
+artifacts/

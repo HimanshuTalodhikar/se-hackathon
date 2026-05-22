@@ -1,0 +1,36 @@
+services:
+  camera_1:
+    build: .
+    environment:
+      CAMERA_NAME: camera1
+      CAMERA_URL: ${CAMERA1_URL:-rtsp://host.docker.internal:8554/camera1}
+      RECONNECT_DELAY: ${RECONNECT_DELAY:-5}
+      MAX_RETRIES: ${MAX_RETRIES:-10}
+      FRAME_LOG_INTERVAL: ${FRAME_LOG_INTERVAL:-30}
+      OPENCV_FFMPEG_CAPTURE_OPTIONS: ${OPENCV_FFMPEG_CAPTURE_OPTIONS:-rtsp_transport;tcp}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    networks:
+      - camera_net
+
+  camera_2:
+    build: .
+    profiles:
+      - multi
+    environment:
+      CAMERA_NAME: camera2
+      CAMERA_URL: ${CAMERA2_URL:-rtsp://host.docker.internal:8554/camera2}
+      RECONNECT_DELAY: ${RECONNECT_DELAY:-5}
+      MAX_RETRIES: ${MAX_RETRIES:-10}
+      FRAME_LOG_INTERVAL: ${FRAME_LOG_INTERVAL:-30}
+      OPENCV_FFMPEG_CAPTURE_OPTIONS: ${OPENCV_FFMPEG_CAPTURE_OPTIONS:-rtsp_transport;tcp}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    networks:
+      - camera_net
+
+networks:
+  camera_net:
+    driver: bridge
